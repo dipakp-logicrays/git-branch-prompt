@@ -1,0 +1,31 @@
+#!/bin/bash
+# Uninstall script for git-branch-prompt
+# Removes git branch prompt configuration from ~/.bashrc
+
+BASHRC="$HOME/.bashrc"
+MARKER_START="# >>> git-branch-prompt start >>>"
+MARKER_END="# <<< git-branch-prompt end <<<"
+
+# Check if installed
+if ! grep -q "$MARKER_START" "$BASHRC" 2>/dev/null; then
+    echo "git-branch-prompt is not installed in ~/.bashrc"
+    exit 0
+fi
+
+# Create a backup
+cp "$BASHRC" "$BASHRC.backup.$(date +%Y%m%d%H%M%S)"
+
+# Remove the configuration block using sed
+sed -i "/$MARKER_START/,/$MARKER_END/d" "$BASHRC"
+
+# Remove any trailing empty lines that might have been left
+sed -i -e :a -e '/^\n*$/{$d;N;ba' -e '}' "$BASHRC" 2>/dev/null || true
+
+echo "✓ git-branch-prompt has been uninstalled successfully!"
+echo ""
+echo "A backup of your previous ~/.bashrc was created."
+echo ""
+echo "To apply changes, run:"
+echo "  source ~/.bashrc"
+echo ""
+echo "Or open a new terminal window."

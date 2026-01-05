@@ -1,0 +1,48 @@
+#!/bin/bash
+# Install script for git-branch-prompt
+# Adds git branch prompt configuration to ~/.bashrc
+
+BASHRC="$HOME/.bashrc"
+MARKER_START="# >>> git-branch-prompt start >>>"
+MARKER_END="# <<< git-branch-prompt end <<<"
+
+# Check if already installed
+if grep -q "$MARKER_START" "$BASHRC" 2>/dev/null; then
+    echo "git-branch-prompt is already installed in ~/.bashrc"
+    echo "Run 'git-branch-prompt.uninstall' first if you want to reinstall."
+    exit 0
+fi
+
+# Append the configuration to ~/.bashrc
+cat >> "$BASHRC" << 'EOF'
+
+# >>> git-branch-prompt start >>>
+# Git Branch Prompt Configuration
+
+# Function to parse the current git branch
+parse_git_branch() {
+    git branch 2> /dev/null | sed -e '/^[^*]/d' -e 's/* \(.*\)/(\1)/'
+}
+
+# Color definitions with proper escape codes
+RED="\[\033[0;31m\]"
+YELLOW="\[\033[0;33m\]"
+GREEN="\[\033[0;32m\]"
+BLUE="\[\033[0;34m\]"
+NO_COLOR="\[\033[0m\]"
+
+# PS1 Prompt: username in green, working directory in blue, git branch in yellow
+# Version WITHOUT host:
+PS1="${GREEN}\u${NO_COLOR}:${BLUE}\w${NO_COLOR} ${YELLOW}\$(parse_git_branch)${NO_COLOR}\$ "
+
+# Version WITH host (uncomment below and comment above to use):
+# PS1="${GREEN}\u@\h${NO_COLOR}:${BLUE}\w${NO_COLOR} ${YELLOW}\$(parse_git_branch)${NO_COLOR}\$ "
+# <<< git-branch-prompt end <<<
+EOF
+
+echo "✓ git-branch-prompt has been installed successfully!"
+echo ""
+echo "To activate the new prompt, run:"
+echo "  source ~/.bashrc"
+echo ""
+echo "Or open a new terminal window."

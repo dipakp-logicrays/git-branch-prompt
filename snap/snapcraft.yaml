@@ -1,0 +1,54 @@
+name: git-branch-prompt
+title: Git Branch Prompt
+version: '1.0.0'
+summary: Display current Git branch in your terminal prompt with colors
+description: |
+  Git Branch Prompt is a lightweight bash utility that enhances your terminal
+  experience by displaying the current Git branch name directly in your prompt.
+
+  Features:
+  - Automatically detects and displays the current Git branch
+  - Color-coded prompt for better visibility:
+    • Username in green
+    • Working directory in blue
+    • Git branch in yellow (only shown inside Git repositories)
+  - Clean, minimal prompt when outside Git repositories
+  - Easy one-command install and uninstall
+  - No dependencies required
+
+  Installation:
+    sudo snap install git-branch-prompt --classic
+    git-branch-prompt.install
+    source ~/.bashrc
+
+  Uninstallation:
+    git-branch-prompt.uninstall
+    source ~/.bashrc
+
+  Perfect for developers who work with multiple Git repositories and want
+  quick visual feedback about their current branch.
+
+license: MIT
+
+base: core22
+grade: stable
+confinement: classic
+
+architectures:
+  - build-on: amd64
+  - build-on: arm64
+
+apps:
+  install:
+    command: bin/install-prompt
+  uninstall:
+    command: bin/uninstall-prompt
+
+parts:
+  scripts:
+    plugin: dump
+    source: scripts/
+    organize:
+      install-prompt: bin/install-prompt
+      uninstall-prompt: bin/uninstall-prompt
+      git-branch-prompt.sh: share/git-branch-prompt/git-branch-prompt.sh
