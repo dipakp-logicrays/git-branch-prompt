@@ -17,7 +17,8 @@ description: |
   - No dependencies required
 
   Installation:
-    sudo snap install git-branch-prompt --classic
+    sudo snap install git-branch-prompt
+    sudo snap connect git-branch-prompt:dot-bashrc
     git-branch-prompt.install
     source ~/.bashrc
 
@@ -32,7 +33,7 @@ license: MIT
 
 base: core22
 grade: stable
-confinement: classic
+confinement: strict
 
 architectures:
   - build-on: amd64
@@ -41,8 +42,20 @@ architectures:
 apps:
   install:
     command: bin/install-prompt
+    plugs:
+      - home
+      - dot-bashrc
   uninstall:
     command: bin/uninstall-prompt
+    plugs:
+      - home
+      - dot-bashrc
+
+plugs:
+  dot-bashrc:
+    interface: personal-files
+    write:
+      - $HOME/.bashrc
 
 parts:
   scripts:
