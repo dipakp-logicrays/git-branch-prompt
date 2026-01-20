@@ -1,6 +1,6 @@
 name: git-branch-prompt
 title: Git Branch Prompt
-version: '1.0.0'
+version: '1.0.1'
 summary: Display current Git branch in your terminal prompt with colors
 description: |
   Git Branch Prompt is a lightweight bash utility that enhances your terminal
